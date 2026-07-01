@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"d:\\\\Учеба\\\\Диплом\\\\HabbitTracker\\\\HabbitTracker\" -Recurse -File | Where-Object {$_.Extension -in @\\('.cs', '.xaml', '.csproj'\\)} | Select-Object -ExpandProperty FullName | Sort-Object)",
+      "PowerShell(cd \"d:\\\\Учеба\\\\Диплом\\\\HabbitTracker\\\\HabbitTracker\"; dotnet build -f net10.0-android 2>&1 | Where-Object { $_ -match \"\\(ошибк|error|Сборка|Build|Предупрежд|warning\\)\" } | Select-Object -Last 20)",
+      "Read(//d/Учеба/Диплом/HabbitTracker/**)",
+      "PowerShell(Get-Command adb -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-ChildItem -Path \"$env:LOCALAPPDATA\\\\Android\" -Recurse -Filter \"adb.exe\" -ErrorAction SilentlyContinue | Select-Object -First 3 FullName)",
+      "Read(//c/Users/Egor/AppData/Local/**)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/Egor/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Read(//c/ProgramData/**)"
+    ],
+    "additionalDirectories": [
+      "d:\\�祡�\\������\\HabbitTracker\\HabbitTracker"
+    ]
+  }
+}

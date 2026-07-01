@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Redirect build artifacts to ASCII path.
+         Required because the solution is under a Cyrillic path (APT2265 fix). -->
+    <BaseIntermediateOutputPath>C:\BuildTemp\HabbitTracker\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>C:\BuildTemp\HabbitTracker\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

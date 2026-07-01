@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HabbitTracker.Views.HabitDetailsPage"
+             Title="Детали привычки"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12" Spacing="14">
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary}"
+                HorizontalOptions="Center"
+                Margin="0,20" />
+
+            <!-- Title card -->
+            <Border
+                Padding="20,18"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 20"
+                Stroke="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="{Binding Title}"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextPrimary}" />
+                    <Label
+                        Text="{Binding Description}"
+                        FontSize="15"
+                        TextColor="{StaticResource TextSecondary}"
+                        IsVisible="{Binding HasDescription}"
+                        LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Section label -->
+            <Label
+                Text="Серии выполнения"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Primary}"
+                Margin="4,4,0,0" />
+
+            <!-- Current streak + Best streak -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <Border
+                    Grid.Column="0"
+                    Padding="16,18"
+                    BackgroundColor="{StaticResource AppCard}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Image
+                            Source="streak.png"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="{Binding CurrentStreak}"
+                            FontSize="36"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="Текущая серия"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="дней подряд"
+                            FontSize="11"
+                            TextColor="{StaticResource TextSecondary}"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="16,18"
+                    BackgroundColor="{StaticResource AppCard}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Image
+                            Source="stats.png"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="{Binding BestStreak}"
+                            FontSize="36"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Warning}"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="Лучшая серия"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="дней подряд"
+                            FontSize="11"
+                            TextColor="{StaticResource TextSecondary}"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Total completions card -->
+            <Border
+                Padding="20,16"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,48">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            Text="Всего выполнений"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label
+                            Text="{Binding TotalCompletions}"
+                            FontSize="36"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Success}" />
+                    </VerticalStackLayout>
+                    <Image
+                        Grid.Column="1"
+                        Source="confirm.png"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        VerticalOptions="Center"
+                        HorizontalOptions="End" />
+                </Grid>
+            </Border>
+
+            <!-- Info card -->
+            <Border
+                Padding="16,14"
+                BackgroundColor="{StaticResource BadgeBg}"
+                StrokeShape="RoundRectangle 14"
+                Stroke="{StaticResource BadgeBorder}"
+                Margin="0,0,0,24">
+                <Label
+                    FontSize="13"
+                    TextColor="{StaticResource TextSecondary}"
+                    LineBreakMode="WordWrap">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Серия продолжается, если вы выполняете привычку " />
+                            <Span Text="каждый день подряд" FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+                            <Span Text=". Один пропущенный день — и серия обнуляется." />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

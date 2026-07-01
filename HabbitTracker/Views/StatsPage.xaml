@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HabbitTracker.Views.StatsPage"
+             Title="Статистика"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12" Spacing="12">
+
+            <!-- Header -->
+            <Label
+                Text="Статистика"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="{StaticResource TextPrimary}"
+                Margin="4,8,0,4" />
+
+            <!-- Date picker card -->
+            <Border
+                Padding="16,14"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="Выберите дату"
+                        FontSize="12"
+                        TextColor="{StaticResource TextSecondary}" />
+                    <DatePicker
+                        Date="{Binding SelectedDate}"
+                        MaximumDate="{Binding Today}"
+                        Format="d MMMM yyyy"
+                        FontSize="16"
+                        TextColor="{StaticResource Primary}"
+                        HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Category filter card -->
+            <Border
+                Padding="16,10"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Категория"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}"
+                            VerticalOptions="Center" />
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource BadgeBg}"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource BadgeBorder}"
+                            Padding="10,4"
+                            IsVisible="{Binding IsFilterActive}">
+                            <Label
+                                Text="✕ Все"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource Accent}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ResetFilterCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Border>
+                    </Grid>
+                    <Picker
+                        Title="Все категории"
+                        ItemsSource="{Binding Categories}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedCategory}"
+                        FontSize="15"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Activity indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary}"
+                HorizontalOptions="Center"
+                Margin="0,4" />
+
+            <!-- Streak card (streak.png) -->
+            <Border
+                Padding="20,16"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,48">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            Text="Общая серия"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label
+                            Text="{Binding OverallCurrentStreak}"
+                            FontSize="38"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}" />
+                        <Label
+                            Text="дней подряд выполнены все привычки"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                    <Image
+                        Grid.Column="1"
+                        Source="streak.png"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        VerticalOptions="Center"
+                        HorizontalOptions="End" />
+                </Grid>
+            </Border>
+
+            <!-- Total habits card (goal.png) -->
+            <Border
+                Padding="20,16"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,48">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            Text="Всего привычек"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label
+                            Text="{Binding TotalHabits}"
+                            FontSize="38"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                    <Image
+                        Grid.Column="1"
+                        Source="goal.png"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        VerticalOptions="Center"
+                        HorizontalOptions="End" />
+                </Grid>
+            </Border>
+
+            <!-- Completed / Not completed (2 columns) -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <Border
+                    Grid.Column="0"
+                    Padding="16,16"
+                    BackgroundColor="{StaticResource AppCard}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6">
+                        <Image
+                            Source="confirm.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            HorizontalOptions="Start" />
+                        <Label
+                            Text="{Binding CompletedCount}"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Success}" />
+                        <Label
+                            Text="Выполнено"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="16,16"
+                    BackgroundColor="{StaticResource AppCard}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="○"
+                            FontSize="24"
+                            TextColor="{StaticResource Error}" />
+                        <Label
+                            Text="{Binding NotCompletedCount}"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Error}" />
+                        <Label
+                            Text="Не выполнено"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Completion % card -->
+            <Border
+                Padding="20,16"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Процент выполнения"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding CompletionPercentage, StringFormat='{0}%'}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <ProgressBar
+                        Progress="{Binding CompletionRatio}"
+                        ProgressColor="{StaticResource Primary}"
+                        BackgroundColor="{StaticResource AppSurface}"
+                        HeightRequest="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Total completions card (stats.png) -->
+            <Border
+                Padding="20,16"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,48">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            Text="Всего отметок за всё время"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label
+                            Text="{Binding TotalCompletions}"
+                            FontSize="38"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Warning}" />
+                    </VerticalStackLayout>
+                    <Image
+                        Grid.Column="1"
+                        Source="stats.png"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        VerticalOptions="Center"
+                        HorizontalOptions="End" />
+                </Grid>
+            </Border>
+
+            <!-- Completed habits list -->
+            <Label
+                Text="Выполненные привычки"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Primary}"
+                Margin="4,8,0,0" />
+
+            <Border
+                Padding="16,12"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="0">
+
+                    <Label
+                        Text="Нет выполненных привычек за этот день"
+                        FontSize="14"
+                        TextColor="{StaticResource TextSecondary}"
+                        HorizontalTextAlignment="Center"
+                        Padding="0,8"
+                        IsVisible="{Binding NoCompletedHabits}" />
+
+                    <VerticalStackLayout
+                        BindableLayout.ItemsSource="{Binding CompletedHabits}"
+                        IsVisible="{Binding HasCompletedHabits}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="28,*" Padding="0,8">
+                                    <Image
+                                        Grid.Column="0"
+                                        Source="confirm.png"
+                                        WidthRequest="18"
+                                        HeightRequest="18"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding Title}"
+                                        FontSize="15"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Not completed habits list -->
+            <Label
+                Text="Невыполненные привычки"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Error}"
+                Margin="4,8,0,0" />
+
+            <Border
+                Padding="16,12"
+                BackgroundColor="{StaticResource AppCard}"
+                StrokeShape="RoundRectangle 16"
+                Stroke="{StaticResource CardBorder}"
+                Margin="0,0,0,24">
+                <VerticalStackLayout Spacing="0">
+
+                    <Label
+                        Text="Все привычки выполнены за этот день!"
+                        FontSize="14"
+                        TextColor="{StaticResource Success}"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        Padding="0,8"
+                        IsVisible="{Binding NoNotCompletedHabits}" />
+
+                    <VerticalStackLayout
+                        BindableLayout.ItemsSource="{Binding NotCompletedHabits}"
+                        IsVisible="{Binding HasNotCompletedHabits}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="28,*" Padding="0,8">
+                                    <Label
+                                        Grid.Column="0"
+                                        Text="○"
+                                        FontSize="15"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding Title}"
+                                        FontSize="15"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

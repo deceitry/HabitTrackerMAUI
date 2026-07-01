@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HabbitTracker.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HabbitTracker.Views"
+    Title="HabbitTracker"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#0F0F12"
+    Shell.BackgroundColor="#1A1A1F"
+    Shell.ForegroundColor="#FFFFFF"
+    Shell.TitleColor="#FFFFFF">
+
+    <!-- Flyout header: logo + app name + divider -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout BackgroundColor="#0F0F12" Spacing="0">
+            <Grid Padding="20,56,20,24">
+                <VerticalStackLayout Spacing="8">
+                    <Image
+                        Source="logo.png"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        HorizontalOptions="Start" />
+                    <Label
+                        Text="HabbitTracker"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#FFFFFF" />
+                    <Label
+                        Text="Трекер привычек"
+                        FontSize="13"
+                        TextColor="#B3B3C2" />
+                </VerticalStackLayout>
+            </Grid>
+            <BoxView HeightRequest="1" Color="#2E2E3A" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- Dark-themed flyout item rows -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="56" Padding="20,0" BackgroundColor="#0F0F12">
+                <Label
+                    Text="{Binding Title}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="#FFFFFF"
+                    VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <ShellContent
+        Title="Привычки"
+        ContentTemplate="{DataTemplate views:HabitsPage}"
+        Route="HabitsPage" />
+
+    <ShellContent
+        Title="Статистика"
+        ContentTemplate="{DataTemplate views:StatsPage}"
+        Route="StatsPage" />
+
+</Shell>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HabbitTracker.Views.CategoryPage"
+             x:Name="thisPage"
+             Title="Категории"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <Grid RowDefinitions="*">
+
+        <CollectionView ItemsSource="{Binding Categories}">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="8"
+                    Padding="40">
+                    <Label
+                        Text="Нет категорий"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource TextSecondary}" />
+                    <Label
+                        Text="Нажмите + чтобы добавить"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.Header>
+                <BoxView HeightRequest="12" Color="Transparent" />
+            </CollectionView.Header>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="84" Color="Transparent" />
+            </CollectionView.Footer>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Margin="16,0"
+                        BackgroundColor="{StaticResource AppCard}"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="{StaticResource CardBorder}">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" Padding="16,14" ColumnSpacing="8">
+
+                            <!-- Category name as purple badge -->
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="{StaticResource BadgeBg}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="{StaticResource BadgeBorder}"
+                                StrokeThickness="1"
+                                Padding="12,6"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center">
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource Accent}" />
+                            </Border>
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Ред"
+                                BackgroundColor="{StaticResource AppSurface}"
+                                TextColor="{StaticResource Primary}"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                CornerRadius="8"
+                                WidthRequest="48"
+                                HeightRequest="36"
+                                Padding="0"
+                                VerticalOptions="Center"
+                                Command="{Binding Source={x:Reference thisPage}, Path=BindingContext.EditCategoryCommand}"
+                                CommandParameter="{Binding .}" />
+
+                            <Button
+                                Grid.Column="2"
+                                Text="✕"
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource TextSecondary}"
+                                FontSize="18"
+                                WidthRequest="40"
+                                HeightRequest="36"
+                                Padding="0"
+                                VerticalOptions="Center"
+                                Command="{Binding Source={x:Reference thisPage}, Path=BindingContext.DeleteCategoryCommand}"
+                                CommandParameter="{Binding .}" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- FAB -->
+        <Button
+            Grid.Row="0"
+            Text="+"
+            WidthRequest="60"
+            HeightRequest="60"
+            CornerRadius="30"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="{StaticResource TextPrimary}"
+            FontSize="30"
+            FontAttributes="Bold"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,20,24"
+            Command="{Binding AddCategoryCommand}" />
+
+    </Grid>
+
+</ContentPage>
